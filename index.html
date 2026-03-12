@@ -1,0 +1,309 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Veterinaria Huellitas - Gestión de Mascotas</title> 
+    
+    <!-- TAREA Bootstrap 5 --> 
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+ 
+    <!-- TAREA CSS --> 
+    
+    <style> 
+        body { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; 
+            padding: 20px; 
+        } 
+        .card { 
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+        } 
+        .card-header { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: white; 
+            border-radius: 15px 15px 0 0 !important; 
+        } 
+        .btn-primary { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            border: none; 
+        } 
+        .mascota-item { 
+            transition: transform 0.2s; 
+        } 
+        .mascota-item:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); 
+        } 
+    </style> 
+</head> 
+<body> 
+    <div class="container"> 
+        <div class="row justify-content-center mb-4"> 
+            <div class="col-lg-10"> 
+                <h1 class="text-white text-center mb-4"> 
+                    <i class="bi bi-heart-pulse-fill"></i> 
+                    Veterinaria Huellitas 
+                </h1> 
+            </div> 
+        </div> 
+ 
+        <div class="row justify-content-center"> 
+            <!-- FORMULARIO DE REGISTRO --> 
+            <div class="col-lg-5 mb-4"> 
+                <div class="card"> 
+                    <div class="card-header"> 
+                        <h5 class="mb-0"> 
+                            <i class="bi bi-plus-circle"></i> Registrar Nueva 
+Mascota 
+                        </h5> 
+                    </div> 
+                    <div class="card-body"> 
+                        <form id="formMascota"> 
+                            <!-- NOMBRE --> 
+                            <div class="mb-3"> 
+                                <label class="form-label"> 
+                                    <i class="bi bi-tag"></i> Nombre * 
+                                </label> 
+                                <!-- 
+                                TAREA: Agregue las validaciones HTML5 necesarias: 
+                                - required 
+                                - minlength="" 
+                                - maxlength="" 
+                                - pattern= (solo letras y espacios) 
+                                --> 
+                                <input 
+                                    type="text"
+                                    class="form-control"
+                                    id="nombre"
+                                    name="nombre"
+                                    placeholder="Ej: Max"
+                                    required
+                                    minlength="2"
+                                    maxlength="50"
+                                    pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]+"
+                                >
+                                <div class="invalid-feedback"> 
+                                    El nombre debe tener entre 2 y 50 caracteres 
+(solo letras) 
+                                </div> 
+                            </div> 
+ 
+                            <!-- ESPECIE --> 
+                            <div class="mb-3"> 
+                                <label class="form-label"> 
+                                    <i class="bi bi-list"></i> Especie * 
+                                </label> 
+                                <!-- 
+                                TAREA: Agregue el atributo obligatorio para que 
+el usuario deba seleccionar una opción 
+                                --> 
+                                <select class="form-select" id="especie" name="especie" required> 
+                                    <option value="">Seleccione...</option> 
+                                    <option value="perro">Perro</option> 
+                                    <option value="gato">Gato</option> 
+                                    <option value="ave">Ave</option> 
+                                    <option value="otro">Otro</option> 
+                                </select> 
+                                <div class="invalid-feedback"> 
+                                    Debe seleccionar una especie 
+                                </div> 
+                            </div> 
+ 
+                            <!-- EDAD --> 
+                            <div class="mb-3"> 
+                                <label class="form-label"> 
+                                    <i class="bi bi-calendar"></i> Edad (años) * 
+                                </label> 
+                                <!-- 
+                                TAREA: Agregue las validaciones según condición 
+de edad: 
+ 
+                                --> 
+                                <input 
+                                    type="number"
+                                    class="form-control"
+                                    id="edad"
+                                    name="edad"
+                                    placeholder="Ej: 5"
+                                    required
+                                    min="0"
+                                    max="30"
+                                >
+                                <div class="invalid-feedback"> 
+                                    La edad debe estar entre 0 y 30 años 
+                                </div> 
+                            </div> 
+ 
+                            <!-- PESO --> 
+                            <div class="mb-3"> 
+                                <label class="form-label"> 
+                                    <i class="bi bi-speedometer"></i> Peso (kg) * 
+                                </label> 
+                                 <!-- 
+                                TAREA: Agregue las validaciones: 
+ 
+                                --> 
+                                <input 
+                                    type="number"
+                                    class="form-control"
+                                    id="peso"
+                                    name="peso"
+                                    placeholder="Ej: 25.5"
+                                    required
+                                    min="0.01"
+                                    max="200"
+                                    step="0.01"
+                                >
+                                <div class="invalid-feedback"> 
+                                    El peso debe estar entre 0.01 y 200 kg 
+                                </div> 
+                            </div> 
+ 
+                            <!-- DUEÑO --> 
+                            <div class="mb-3"> 
+                                <label class="form-label"> 
+                                    <i class="bi bi-person"></i> Dueño * 
+                                </label> 
+                                <select class="form-select" id="id_dueño" 
+name="id_dueño" required> 
+                                    <option value="">Cargando dueños...</option> 
+                                </select> 
+                                <div class="invalid-feedback"> 
+                                    Debe seleccionar un dueño 
+                                </div> 
+                            </div> 
+ 
+                            <button type="submit" class="btn btn-primary w-100"> 
+                                <i class="bi bi-save"></i> Registrar Mascota 
+                            </button> 
+                        </form> 
+                    </div> 
+                </div> 
+            </div> 
+ 
+            <!-- LISTADO DE MASCOTAS --> 
+            <div class="col-lg-7"> 
+                <div class="card"> 
+                    <div class="card-header"> 
+                        <h5 class="mb-0"> 
+                            <i class="bi bi-list-check"></i> Mascotas Registradas 
+                        </h5> 
+                    </div> 
+                    <div class="card-body"> 
+                        <div id="listaMascotas"> 
+                            <div class="text-center"> 
+                                <div class="spinner-border text-primary" 
+role="status"> 
+                                    <span 
+class="visually-hidden">Cargando...</span> 
+                                </div> 
+                            </div> 
+                        </div> 
+                    </div> 
+                </div> 
+            </div> 
+        </div> 
+    </div> 
+ 
+    <!-- Bootstrap JS --> 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+ 
+    <!-- JS --> 
+        <script> 
+        
+        // ============================================ 
+        // TAREA: ENVIAR FORMULARIO AL BACKEND 
+        // ============================================ 
+        document.getElementById('formMascota').addEventListener('submit', async function(e) { 
+            e.preventDefault(); 
+            
+            // Validar formulario HTML5 
+            if (!this.checkValidity()) { 
+                this.classList.add('was-validated'); 
+                return; 
+            } 
+            
+            
+            
+            // Recopilar datos del formulario 
+            const formData = { 
+                nombre: document.getElementById('nombre').value,
+                especie: document.getElementById('especie').value,
+                edad: document.getElementById('edad').value,
+                peso: document.getElementById('peso').value,
+                id_dueño: document.getElementById('id_dueño').value
+            }; 
+
+            const response = await fetch('http://127.0.0.1:5000/mascotas', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const data = await response.json();
+
+            alert(data.mensaje);
+
+        
+        });
+
+        // ============================================
+        // CARGAR DUEÑOS
+        // ============================================
+        async function cargarDuenos() {
+
+            const response = await fetch('http://127.0.0.1:5000/duenos');
+            const duenos = await response.json();
+
+            const select = document.getElementById('id_dueño');
+
+            select.innerHTML = '<option value="">Seleccione dueño</option>';
+
+            duenos.forEach(d => {
+                select.innerHTML += `<option value="${d.id}">${d.nombre}</option>`;
+            });
+
+        }
+
+        // ============================================
+        // CARGAR MASCOTAS
+        // ============================================
+        async function cargarMascotas() {
+
+            const response = await fetch('http://127.0.0.1:5000/mascotas');
+            const mascotas = await response.json();
+
+            const lista = document.getElementById('listaMascotas');
+
+            lista.innerHTML = '';
+
+            mascotas.forEach(m => {
+
+                lista.innerHTML += `
+                <div class="card mb-2 mascota-item">
+                    <div class="card-body">
+                        <strong>${m.nombre}</strong> - ${m.especie}
+                        <br>
+                        Edad: ${m.edad} años | Peso: ${m.peso} kg
+                    </div>
+                </div>
+                `;
+
+            });
+
+        }
+
+        // ejecutar al abrir la página
+        cargarDuenos();
+        cargarMascotas();
+
+        </script>
+            
+</body> 
+</html>
